@@ -1,5 +1,19 @@
 # Post-trade confirmation demo
 
+This demo is a hands-on follow-up to the Citi Markets whiteboard exercise. I built it to support the proposal I shared after the interview and show what I’d build first.
+
+## Interview brief
+
+The scenario described an algorithmic trading desk processing 250,000 post-trade allocation notices, confirmations and counterparty discrepancy claims per day across 15 global clearing venues. The task was to design a mission-critical workflow that could:
+
+- Ingest SWIFT messages, PDFs and email attachments, extract the trade terms and check them against existing bookings using fixed rules, with a sub-second validation target.
+- Coordinate specialist agents for discrepancy resolution, regulatory reporting and settlement execution.
+- Enforce delegated identities and keep counterparty data isolated while recovering safely from downstream outages.
+
+The discussion also covered workflow state, tool contracts, concurrent processing, regression testing and running a pilot alongside the existing process.
+
+## Demo scope
+
 A read-only demo for one synthetic trade. LangChain extracts the trade terms from the confirmation PDF. Python checks them against a JSON booking stub and returns any differences with the source evidence. A single LangGraph node exposes the workflow on LangSmith.
 
 The sample case `quantity_discrepancy` returns **1,200 shares confirmed vs 1,000 booked** for `DEMO-TRD-0001`. All data is fictional. The booking lookup is scoped to the fixed demo counterparty.
