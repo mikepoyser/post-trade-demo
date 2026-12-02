@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from workflow import CASE_ID, TradeTerms, graph
+from app.workflow import CASE_ID, TradeTerms, graph
 
 
 class TradeCheckTest(unittest.TestCase):
@@ -20,7 +20,7 @@ class TradeCheckTest(unittest.TestCase):
             trade_date="2026-11-24",
             intended_settlement_date="2026-11-26",
         )
-        with patch("workflow.extract_terms", return_value=extracted_terms) as extractor:
+        with patch("app.workflow.extract_terms", return_value=extracted_terms) as extractor:
             result = graph.invoke({"case_id": CASE_ID})["result"]
 
         self.assertIn("1,200 shares", extractor.call_args.args[0])
