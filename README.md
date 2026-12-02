@@ -4,9 +4,9 @@ A read-only demo for one synthetic trade. LangChain extracts the trade terms fro
 
 The sample case `quantity_discrepancy` returns **1,200 shares confirmed vs 1,000 booked** for `DEMO-TRD-0001`. All data is fictional. The booking lookup is scoped to the fixed demo counterparty.
 
-- [Synthetic trade confirmation](demo-trade-confirmation.pdf)
-- [Booking fixture](demo-booking-fixture.json)
-- [Interview proposal and whiteboard pack](post-trade-whiteboard-pack.pdf)
+- [Synthetic trade confirmation](fixtures/demo-trade-confirmation.pdf)
+- [Booking fixture](fixtures/demo-booking-fixture.json)
+- [Interview proposal and whiteboard pack](docs/post-trade-whiteboard-pack.pdf)
 
 ## Run locally
 
@@ -14,11 +14,11 @@ Use Python 3.12 in a virtual environment.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest -v
-python workflow.py
+python -m unittest discover -s tests -v
+python -m app.workflow
 ```
 
-The regression test stubs only the model response and exercises the actual PDF, booking fixture and graph. The live extraction in `python workflow.py` requires `OPENAI_API_KEY` in the environment. Set `TRADE_MODEL` to override the default `gpt-4.1-mini`.
+The regression test stubs only the model response and exercises the actual PDF, booking fixture and graph. The live extraction in `python -m app.workflow` requires `OPENAI_API_KEY` in the environment. Set `TRADE_MODEL` to override the default `gpt-4.1-mini`.
 
 ## Deploy on LangSmith
 
