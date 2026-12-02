@@ -1,7 +1,9 @@
 {
   "python_version": "3.12",
-  "dependencies": ["."],
+  "dependencies": [
+    "."
+  ],
   "graphs": {
-    "trade_check": "./workflow.py:graph"
+    "trade_check": "./app/workflow.py:graph"
   }
 }
