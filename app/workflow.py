@@ -12,7 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 from pypdf import PdfReader
 
-FIXTURES = Path(__file__).parent
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 CASE_ID = "quantity_discrepancy"
 DEMO_TENANT = "DEMO-CP-A"
 
