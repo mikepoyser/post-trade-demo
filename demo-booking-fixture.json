@@ -1,0 +1,19 @@
+{
+  "bookings": [
+    {
+      "trade_reference": "DEMO-TRD-0001",
+      "booking_version": 3,
+      "tenant_id": "DEMO-CP-A",
+      "counterparty": "Demo Counterparty Alpha",
+      "venue": "DEMO-VENUE-01",
+      "instrument_id": "DEMO-EQ-001",
+      "side": "BUY",
+      "quantity": 1000,
+      "quantity_unit": "shares",
+      "unit_price": "42.50",
+      "currency": "GBP",
+      "trade_date": "2026-11-24",
+      "intended_settlement_date": "2026-11-26"
+    }
+  ]
+}

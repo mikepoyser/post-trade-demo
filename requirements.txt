@@ -1,0 +1,4 @@
+langchain-openai>=1,<2
+langgraph>=1,<2
+pydantic>=2,<3
+pypdf>=6,<8
